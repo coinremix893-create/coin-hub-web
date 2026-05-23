@@ -1,0 +1,16 @@
+# Render.com — Next.js user-facing site (design preview)
+# Dashboard: New → Blueprint → connect repo, or Web Service with these settings.
+services:
+  - type: web
+    name: coin-hub-web
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: NEXT_PUBLIC_SITE_URL
+        sync: false
